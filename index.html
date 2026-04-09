@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Pantai Bidadari | Surga Tersembunyi di Tanggamus, Lampung</title>
+    <meta name="description" content="Pantai Bidadari di Kecamatan Cukuh Balak, Kabupaten Tanggamus - Pesona pasir putih, air jernih, sunset memukau, dan keindahan alam yang masih asri">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #ffffff;
+            color: #1a2e2c;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: #e8f3f0;
+            color: #1e7a6c;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #0f3e38;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            color: #5c7c74;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            padding: 18px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 12px 0;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e7a6c, #f4a261);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #2c4a44;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #f4a261;
+        }
+
+        .nav-btn {
+            background: #1e7a6c;
+            color: white !important;
+            padding: 8px 22px;
+            border-radius: 40px;
+        }
+
+        .nav-btn:hover {
+            background: #f4a261;
+            color: white !important;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #1e7a6c;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a2f2a 0%, #1a5c50 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path fill="rgba(255,255,255,0.05)" d="M100 0 L200 100 L100 200 L0 100 Z"/><circle cx="100" cy="100" r="20" fill="rgba(255,255,255,0.03)"/></svg>');
+            background-size: 60px;
+            opacity: 0.3;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .hero-text p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(244, 162, 97, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            color: #f4a261;
+            font-weight: 600;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #f4a261;
+            color: #1a2e2c;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            background: #e76f51;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline-light {
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-outline-light:hover {
+            background: white;
+            color: #1e7a6c;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 40px;
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        /* Feature Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 28px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            border: 1px solid #eef3f1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #e8f3f0, #d4eae5);
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.2rem;
+            color: #1e7a6c;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: #0f3e38;
+        }
+
+        .feature-card p {
+            color: #6b8a82;
+            line-height: 1.5;
+        }
+
+        /* Gallery */
+        .gallery {
+            background: #fafcfb;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 28px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1/1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            padding: 20px;
+            color: white;
+            transform: translateY(100%);
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Activities */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .activity-card {
+            background: linear-gradient(135deg, #fff9f5, #ffffff);
+            border-radius: 28px;
+            padding: 30px;
+            transition: 0.3s;
+            border: 1px solid #f0e4d8;
+        }
+
+        .activity-card:hover {
+            border-color: #f4a261;
+        }
+
+        .activity-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* Location */
+        .location-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: #f8f3ed;
+            border-radius: 40px;
+            padding: 40px;
+        }
+
+        .info-box {
+            background: white;
+            border-radius: 28px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .map-placeholder {
+            background: linear-gradient(135deg, #c8e0d9, #b2cec4);
+            border-radius: 28px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 28px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eef3f1;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, #0f3e38, #1e7a6c);
+            border-radius: 60px;
+            margin: 40px auto;
+            padding: 70px 50px;
+            text-align: center;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a2f2a;
+            color: #c4ddd6;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: #f4a261;
+            margin-bottom: 20px;
+        }
+
+        .social-icons a {
+            color: #c4ddd6;
+            margin-right: 20px;
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #f4a261;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #2c6b60;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            .stats {
+                justify-content: center;
+            }
+            .btn-group {
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .location-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 30px;
+                border-radius: 30px;
+                box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+                text-align: center;
+                gap: 20px;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <h2>Pantai Bidadari</h2>
+            </div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#galeri">Galeri</a></li>
+                <li><a href="#aktivitas">Aktivitas</a></li>
+                <li><a href="#lokasi">Lokasi</a></li>
+                <li><a href="#kontak" class="nav-btn">Pesan Tiket</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg-pattern"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <i class="fas fa-map-marker-alt"></i> Kecamatan Cukuh Balak, Kabupaten Tanggamus
+                    </div>
+                    <h1>Pantai Bidadari<br>Surga Tersembunyi di Lampung</h1>
+                    <p>Nikmati keindahan pasir putih, air laut yang jernih, dan pesona sunset yang memukau. Destinasi wisata terbaik di pesisir selatan Sumatera.</p>
+                    <div class="btn-group">
+                        <a href="#lokasi" class="btn-primary"><i class="fas fa-location-dot"></i> Lihat Lokasi</a>
+                        <a href="#galeri" class="btn-outline-light"><i class="fas fa-images"></i> Eksplorasi</a>
+                    </div>
+                    <div class="stats">
+                        <div class="stat-item"><i class="fas fa-umbrella-beach fa-2x"></i><div><div class="stat-number">2+ km</div><div>Pantai Putih</div></div></div>
+                        <div class="stat-item"><i class="fas fa-star fa-2x"></i><div><div class="stat-number">4.9/5</div><div>Rating Wisatawan</div></div></div>
+                        <div class="stat-item"><i class="fas fa-tree fa-2x"></i><div><div class="stat-number">Alam Asri</div><div>Masih Terjaga</div></div></div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://placehold.co/600x500/2c7a6e/ffffff?text=Pantai+Bidadari" alt="Pantai Bidadari Tanggamus">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang / Features -->
+    <section id="tentang">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Keindahan Alam</span>
+                <h2 class="section-title">Pesona Pantai Bidadari</h2>
+                <p class="section-subtitle">Destinasi wisata yang menawarkan keindahan alam eksotis dan ketenangan jiwa</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-water"></i></div>
+                    <h3>Air Laut Jernih</h3>
+                    <p>Air laut yang bening kebiruan dengan gradasi warna yang memanjakan mata, cocok untuk snorkeling.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-mountain-sun"></i></div>
+                    <h3>Pemandangan Bukit</h3>
+                    <p>Perbukitan hijau yang mengelilingi pantai menciptakan panorama yang sangat instagramable.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-sun"></i></div>
+                    <h3>Sunset Spektakuler</h3>
+                    <p>Saksikan matahari terbenam dengan cahaya keemasan di ufuk barat yang menenangkan hati.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-fish"></i></div>
+                    <h3>Hayati Laut</h3>
+                    <p>Terumbu karang dan beragam ikan tropis menjadi daya tarik bagi pecinta bawah laut.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri -->
+    <section id="galeri" class="gallery">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Momen Indah</span>
+                <h2 class="section-title">Galeri Foto</h2>
+                <p class="section-subtitle">Keindahan Pantai Bidadari yang memukau para pengunjung</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://placehold.co/500x500/1e7a6c/white?text=Sunset+Pantai" alt="Sunset">
+                    <div class="gallery-overlay"><h3>Golden Sunset</h3><p>Matahari terbenam yang magis</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://placehold.co/500x500/f4a261/white?text=Pasir+Putih" alt="Pasir Putih">
+                    <div class="gallery-overlay"><h3>Pasir Putih</h3><p>Hamparan pasir lembut</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://placehold.co/500x500/2c7a6e/white?text=Perahu" alt="Perahu">
+                    <div class="gallery-overlay"><h3>Perahu Nelayan</h3><p>Kehidupan lokal yang autentik</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://placehold.co/500x500/e76f51/white?text=Bukit" alt="Bukit Bidadari">
+                    <div class="gallery-overlay"><h3>Bukit Bidadari</h3><p>Spot foto favorit</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aktivitas -->
+    <section id="aktivitas">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Yang Bisa Kamu Lakukan</span>
+                <h2 class="section-title">Aktivitas Seru di Pantai Bidadari</h2>
+                <p class="section-subtitle">Beragam pengalaman tak terlupakan menanti Anda</p>
+            </div>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-icon"><i class="fas fa-swimmer"></i></div>
+                    <h3>Berenang & Snorkeling</h3>
+                    <p>Nikmati kesegaran air laut yang jernih dan lihat keindahan bawah laut.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon"><i class="fas fa-campground"></i></div>
+                    <h3>Camping & BBQ</h3>
+                    <p>Bermalam di tepi pantai sambil menikmati hidangan barbecue bersama keluarga.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon"><i class="fas fa-hiking"></i></div>
+                    <h3>Trekking Bukit</h3>
+                    <p>Jelajahi jalur trekking menuju bukit untuk pemandangan spektakuler.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon"><i class="fas fa-utensils"></i></div>
+                    <h3>Kuliner Segara</h3>
+                    <p>Nikmati ikan bakar segar dan kelapa muda langsung dari pantai.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lokasi & Informasi -->
+    <section id="lokasi">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Akses Mudah</span>
+                <h2 class="section-title">Lokasi & Informasi Wisata</h2>
+                <p class="section-subtitle">Temukan petualangan Anda di Pantai Bidadari, Cukuh Balak, Tanggamus</p>
+            </div>
+            <div class="location-wrapper">
+                <div>
+                    <h3><i class="fas fa-map-pin"></i> Alamat Lengkap</h3>
+                    <p style="margin: 15px 0; font-size: 1.05rem;">Pantai Bidadari, Pekon Cukuh Balak, Kecamatan Cukuh Balak, Kabupaten Tanggamus, Provinsi Lampung, Indonesia - 35683</p>
+                    <div class="info-box">
+                        <h4><i class="fas fa-clock"></i> Jam Operasional</h4>
+                        <p>Setiap Hari: 06.00 - 18.00 WIB<br>Area Camping: 24 Jam</p>
+                    </div>
+                    <div class="info-box">
+                        <h4><i class="fas fa-ticket-alt"></i> Harga Tiket</h4>
+                        <p>🎫 Tiket Masuk: Rp 15.000/orang<br>🅿️ Parkir Motor: Rp 5.000 | Mobil: Rp 10.000</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt" style="font-size: 3rem; color: #0f3e38;"></i>
+                        <h3>📍 Peta Lokasi</h3>
+                        <p>Pantai Bidadari, Cukuh Balak, Tanggamus</p>
+                        <a href="#" class="btn-primary" style="background: #0f3e38; color: white;">Buka Google Maps <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                    <div class="info-box" style="margin-top: 20px;">
+                        <h4><i class="fas fa-car"></i> Rute Perjalanan</h4>
+                        <p>Dari Bandar Lampung ± 4 jam perjalanan, dari Kota Agung ± 45 menit. Jalur beraspal baik dan pemandangan indah.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Kata Mereka</span>
+                <h2 class="section-title">Apa Kata Pengunjung?</h2>
+                <p class="section-subtitle">Pengalaman nyata dari para wisatawan yang telah berkunjung</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left" style="color: #f4a261; font-size: 2rem; opacity: 0.5;"></i>
+                    <p style="margin: 15px 0; font-style: italic;">"Pantai yang sangat indah dan masih alami. Airnya jernih, pasirnya putih, dan sunsetnya luar biasa! Recommended banget!"</p>
+                    <h4>— Sarah Wijaya</h4>
+                    <div><i class="fas fa-star" style="color: #f4a261;"></i><i class="fas fa-star" style="color: #f4a261;"></i><i class="fas fa-star" style="color: #f4a261;"></i><i class="fas fa-star" style="color: #f4a261;"></i><i class="fas fa-star" style="color: #f4a261;"></i></div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left" style="color: #f4a261; font-size: 2rem; opacity: 0.5;"></i>
+                    <p style="margin: 15px 0; font-style: italic;">"Tempat yang cocok untuk healing. Warganya ramah, fasilitas cukup lengkap. Pengalaman camping di sini tak terlupakan."</p>
+                    <h4>— Andi Prasetyo</h4>
+                    <div><i class="fas fa-star" style="color: #f4a261;"></i><i class="fas fa-star" style="color: #f4a261;"></i><i class="fas fa-star" style="color: #f4a261;"></i><i class="fas fa-star" style="color: #f4a261;"></i><i class="fas fa-star" style="color: #f4a261;"></i></div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left" style="color: #f4a261; font-size: 2rem; opacity: 0.5;"></i>
+                    <p style="margin: 15px 0; font-style: italic;">"Snorkeling seru banget! Ikan-ikannya banyak dan warna-warni. Pantai Bidadari benar-benar surga tersembunyi di Tanggamus."</p>
+                    <h4>— Maya & Family</h4>
+                    <div><i class="fas fa-star" style="color: #f4a261;"></i><i class="fas fa-star" style="color: #f4a261;"></i><i class="fas fa-star" style="color: #f4a261;"></i><i class="fas fa-star" style="color: #f4a261;"></i><i class="fas fa-star-half-alt" style="color: #f4a261;"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="container">
+        <div class="cta">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Siap Liburan ke Pantai Bidadari?</h2>
+            <p style="margin-bottom: 30px; opacity: 0.95;">Rencanakan perjalanan Anda sekarang dan rasakan keindahan alam Tanggamus yang memukau</p>
+            <a href="#" class="btn-primary" style="background: #f4a261; color: #0f3e38;"><i class="fab fa-whatsapp"></i> Hubungi Kami</a>
+            <a href="#" class="btn-outline-light" style="margin-left: 15px;">Info Lebih Lanjut</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="kontak">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Pantai Bidadari</h4>
+                    <p>Destinasi wisata unggulan Kabupaten Tanggamus, dikelola oleh Pokdarwis Cukuh Balak dengan konsep ekowisata dan pelestarian alam.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Kontak</h4>
+                    <p><i class="fas fa-phone"></i> +62 823 7890 4321</p>
+                    <p><i class="fas fa-envelope"></i> info@pantaibidadari.id</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Cukuh Balak, Tanggamus</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Ikuti Kami</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    <p style="margin-top: 20px;">#PantaiBidadari #PesonaTanggamus</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Pantai Bidadari - Kecamatan Cukuh Balak, Kabupaten Tanggamus. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinksEl = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => {
+            navLinksEl.classList.toggle('active');
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === "#" || href === "") return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    if (navLinksEl.classList.contains('active')) {
+                        navLinksEl.classList.remove('active');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
